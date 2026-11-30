@@ -1,0 +1,8 @@
+OpenAI Codex CLI 0.172.0, Apple Silicon macOS
+Release: https://github.com/openai/codex/releases/tag/rust-v0.172.0
+Archive: https://github.com/openai/codex/releases/download/rust-v0.172.0/codex-package-aarch64-apple-darwin.tar.gz
+Archive SHA-256: 0970016d48209a09c4039139629ed79b4a31c5e3d864e792c043419d98fa6466
+Extracted bin/codex SHA-256: f30a99714dc984876864239ef60563949b1e21421a7c9180422f51fd39186bc6
+LICENSE and NOTICE are copied from the rust-v0.172.0 source tag.
+The release archive includes separate voice resources, which are not included here.
+Individual Rust dependency license notices have not been independently assembled or verified.

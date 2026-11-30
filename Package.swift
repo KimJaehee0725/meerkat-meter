@@ -1,0 +1,3 @@
+// swift-tools-version: 6.0
+import PackageDescription
+let package = Package(name: "MeerkatMeter", platforms: [.macOS(.v15)], products: [.library(name: "MeerkatCore", targets: ["MeerkatCore"]), .executable(name: "MeerkatMeter", targets: ["MeerkatMeter"]), .executable(name: "MeerkatBridge", targets: ["MeerkatBridge"])], targets: [.target(name: "MeerkatCore"), .executableTarget(name: "MeerkatMeter", dependencies: ["MeerkatCore"]), .executableTarget(name: "MeerkatBridge", dependencies: ["MeerkatCore"]), .testTarget(name: "MeerkatCoreTests", dependencies: ["MeerkatCore"])], swiftLanguageModes: [.v5])

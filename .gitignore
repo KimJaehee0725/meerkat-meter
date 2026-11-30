@@ -1,0 +1,9 @@
+.build/
+build/
+.DS_Store
+Resources/vendor/codex
+Resources/vendor/*.tar.gz
+*.xcuserstate
+xcuserdata/
+/DSBA Lab Server Dashboard_files/
+/Meerkat-Meter-계획.md

@@ -1,0 +1,25 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+ A00000000000000000000001 = {isa = PBXBuildFile; fileRef = A00000000000000000000003; };
+ A00000000000000000000002 = {isa = PBXBuildFile; fileRef = A00000000000000000000004; };
+ A00000000000000000000003 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../Sources/MeerkatCore/Models.swift; sourceTree = "<group>"; };
+ A00000000000000000000004 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../Sources/MeerkatWidgets/MeerkatWidgets.swift; sourceTree = "<group>"; };
+ A00000000000000000000005 = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MeerkatWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+ A00000000000000000000006 = {isa = PBXGroup; children = (A00000000000000000000003, A00000000000000000000004, A00000000000000000000007); sourceTree = "<group>"; };
+ A00000000000000000000007 = {isa = PBXGroup; children = (A00000000000000000000005); name = Products; sourceTree = "<group>"; };
+ A00000000000000000000008 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A00000000000000000000001, A00000000000000000000002); runOnlyForDeploymentPostprocessing = 0; };
+ A00000000000000000000009 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+ A0000000000000000000000A = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+ A0000000000000000000000B = {isa = PBXNativeTarget; buildConfigurationList = A0000000000000000000000F; buildPhases = (A00000000000000000000008, A00000000000000000000009, A0000000000000000000000A); buildRules = (); dependencies = (); name = MeerkatWidgets; productName = MeerkatWidgets; productReference = A00000000000000000000005; productType = "com.apple.product-type.app-extension"; };
+ A0000000000000000000000C = {isa = PBXProject; attributes = {LastUpgradeCheck = 1600; }; buildConfigurationList = A0000000000000000000000E; compatibilityVersion = "Xcode 14.0"; developmentRegion = ko; hasScannedForEncodings = 0; knownRegions = (ko, Base, en); mainGroup = A00000000000000000000006; productRefGroup = A00000000000000000000007; projectDirPath = ""; projectRoot = ""; targets = (A0000000000000000000000B); };
+ A0000000000000000000000D = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = macosx; MACOSX_DEPLOYMENT_TARGET = 15.0;}; name = Release; };
+ A0000000000000000000000E = {isa = XCConfigurationList; buildConfigurations = (A0000000000000000000000D); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+ A0000000000000000000000F = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000010); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+ A00000000000000000000010 = {isa = XCBuildConfiguration; buildSettings = {APPLICATION_EXTENSION_API_ONLY = YES; ARCHS = arm64; CODE_SIGNING_ALLOWED = NO; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = ../Resources/Widget-Info.plist; MACOSX_DEPLOYMENT_TARGET = 15.0; PRODUCT_BUNDLE_IDENTIFIER = dev.meerkatmeter.app.widgets; PRODUCT_NAME = MeerkatWidgets; SDKROOT = macosx; SKIP_INSTALL = YES; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-O"; }; name = Release; };
+ };
+ rootObject = A0000000000000000000000C;
+}
