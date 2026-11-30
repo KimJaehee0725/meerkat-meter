@@ -4,9 +4,9 @@
 
 Claude, Codex, LiteLLM, OpenRouter 사용량을 Mac 상태바와 위젯에서 확인하세요. 개인 계정과 팀 계정은 프로필을 따로 만들어 관리할 수 있습니다.
 
-**[macOS 미리보기 DMG 다운로드](https://github.com/KimJaehee0725/meerkat-meter/releases/download/v0.1.0-preview.1/Meerkat-Meter.dmg)**
+**[macOS 미리보기 DMG 다운로드](https://github.com/KimJaehee0725/meerkat-meter/releases/download/v0.1.0-preview.2/Meerkat-Meter.dmg)**
 
-[릴리스 노트](https://github.com/KimJaehee0725/meerkat-meter/releases/tag/v0.1.0-preview.1) | [전체 버전](https://github.com/KimJaehee0725/meerkat-meter/releases)
+[릴리스 노트](https://github.com/KimJaehee0725/meerkat-meter/releases/tag/v0.1.0-preview.2) | [전체 버전](https://github.com/KimJaehee0725/meerkat-meter/releases)
 
 macOS 15 이상과 Apple Silicon이 필요합니다. 현재 미리보기는 임시 서명 빌드이며, Apple 공증과 다른 Mac에서의 설치 검증이 남아 있습니다.
 

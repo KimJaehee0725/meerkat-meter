@@ -9,13 +9,16 @@ final class ProviderTests: XCTestCase {
         let script = dir.appendingPathComponent("mock")
         let body = """
         #!/bin/sh
+        case ":$PATH:" in *:/opt/homebrew/bin:*) ;; *) exit 42 ;; esac
         IFS= read -r line
         printf '%s\n' '{"id":1,"result":{}}'
         IFS= read -r line
         IFS= read -r line
         printf '%s\n' '{"id":2,"result":{"authUrl":"https://example.com/login"}}'
         IFS= read -r line
-        printf '%s\n' '{"id":3,"result":{"rateLimits":{"primary":{"usedPercent":25,"windowDurationMins":300}}}}'
+        printf '%s\n' '{"id":3,"error":{"code":-32600,"message":"Sign-in pending"}}'
+        IFS= read -r line
+        printf '%s\n' '{"id":4,"result":{"rateLimits":{"primary":{"usedPercent":25,"windowDurationMins":300}}}}'
         IFS= read -r line
         """
         try body.write(to: script, atomically: true, encoding: .utf8)
@@ -24,6 +27,12 @@ final class ProviderTests: XCTestCase {
         let provider = CodexProvider(profileID: id, executableURL: script, storageDirectory: dir, requestTimeout: 5)
         let login = try await provider.login()
         XCTAssertEqual(login?.host, "example.com")
+        do {
+            _ = try await provider.fetch()
+            XCTFail("Expected an error while sign-in is pending")
+        } catch {
+            XCTAssertEqual(error.localizedDescription, "Sign-in pending")
+        }
         let snapshot = try await provider.fetch()
         XCTAssertEqual(snapshot.windows.first?.usedPercent, 25)
         XCTAssertTrue(FileManager.default.fileExists(atPath: dir.appendingPathComponent("Codex/\(id.uuidString)").path))

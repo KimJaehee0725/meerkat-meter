@@ -66,6 +66,7 @@ struct ProfileDetailView: View {
                     switch profile.service {
                     case .codex:
                         Button(model.t("Codex 로그인", "Sign in to Codex")) { Task { await model.loginCodex(id: profileID) } }
+                            .disabled(model.refreshing.contains(profileID))
                         Text(model.t("별도 로그인으로 사용량을 조회합니다.", "Sign in separately to retrieve usage.")).font(.caption).foregroundStyle(.secondary)
                     case .claude:
                         Button(model.t("Claude 로그인", "Sign in to Claude")) { Task { await model.openClaude(id: profileID, login: true) } }

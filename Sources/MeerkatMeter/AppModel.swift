@@ -237,8 +237,13 @@ struct PendingSession: Identifiable { var id: String; var receivedAt: Date }
         guard !refreshing.contains(id) else { return }
         refreshing.insert(id)
         do {
-            if let url = try await providerFor(id).login(), url.scheme == "https", state.profiles.contains(where: { $0.id == id }) { NSWorkspace.shared.open(url) }
-            notice = t("브라우저에서 로그인을 완료한 뒤 새로고침하세요.", "Finish signing in in your browser, then refresh.")
+            if let url = try await providerFor(id).login(), state.profiles.contains(where: { $0.id == id }) {
+                if NSWorkspace.shared.open(url) {
+                    notice = t("브라우저에서 로그인을 완료한 뒤 지금 갱신을 누르세요.", "Finish signing in in your browser, then choose Refresh now.")
+                } else {
+                    setFailure(id, message: t("로그인 주소를 열지 못했습니다. 기본 브라우저를 확인하세요.", "Could not open the sign-in page. Check your default browser."))
+                }
+            }
         } catch { setFailure(id, message: t("Codex를 실행하지 못했습니다. 공식 설치 여부를 확인하세요.", "Could not start Codex. Check the official installation.")) }
         refreshing.remove(id); save()
     }

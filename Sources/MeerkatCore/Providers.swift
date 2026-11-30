@@ -33,6 +33,10 @@ public enum CodexResponseParser {
 }
 
 public actor CodexProvider {
+    private struct RPCError: LocalizedError {
+        let message: String
+        var errorDescription: String? { message }
+    }
     private let profileID: UUID
     private let executableOverride: URL?
     private let storageOverride: URL?
@@ -83,12 +87,19 @@ public actor CodexProvider {
         try fm.createDirectory(at: home, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
         try fm.setAttributes([.posixPermissions: 0o700], ofItemAtPath: home.path)
         let bundled = Bundle.main.resourceURL?.appendingPathComponent("bin/codex").path
-        let candidates = [executableOverride?.path, bundled, fm.homeDirectoryForCurrentUser.appendingPathComponent(".local/bin/codex").path, "/opt/homebrew/bin/codex", "/usr/local/bin/codex"].compactMap { $0 }
+        var env = ProcessInfo.processInfo.environment
+        let installDirectories = [fm.homeDirectoryForCurrentUser.appendingPathComponent(".local/bin").path,
+                                  "/opt/homebrew/bin", "/usr/local/bin"]
+        let inheritedDirectories = (env["PATH"] ?? "").split(separator: ":").map(String.init)
+        let directories = (installDirectories + inheritedDirectories + ["/usr/bin", "/bin", "/usr/sbin", "/sbin"])
+            .filter { $0.hasPrefix("/") }
+        env["PATH"] = directories.joined(separator: ":")
+        let candidates = [executableOverride?.path, bundled].compactMap { $0 }
+            + directories.map { URL(fileURLWithPath: $0, isDirectory: true).appendingPathComponent("codex").path }
         guard let executable = candidates.first(where: { fm.isExecutableFile(atPath: $0) }) else { throw ProviderError.unavailable("Codex CLI is not installed") }
         let p = Process(), stdin = Pipe(), stdout = Pipe()
         p.executableURL = URL(fileURLWithPath: executable)
         p.arguments = ["app-server", "-c", "cli_auth_credentials_store=\"file\""]
-        var env = ProcessInfo.processInfo.environment
         env["CODEX_HOME"] = home.path
         env.removeValue(forKey: "OPENAI_API_KEY")
         p.environment = env; p.standardInput = stdin; p.standardOutput = stdout; p.standardError = FileHandle.nullDevice
@@ -103,6 +114,7 @@ public actor CodexProvider {
     private func request(_ method: String, params: [String: Any]) throws -> [String: Any] {
         defer { protectCredentials() }
         do { return try performRequest(method, params: params) }
+        catch let error as RPCError { throw error }
         catch { invalidate(); throw error }
     }
     private func performRequest(_ method: String, params: [String: Any]) throws -> [String: Any] {
@@ -113,7 +125,7 @@ public actor CodexProvider {
             if let newline = buffer.firstIndex(of: 10) {
                 let line = buffer.prefix(upTo: newline); buffer.removeSubrange(...newline)
                 guard let obj = try? JSONSerialization.jsonObject(with: line) as? [String: Any], (obj["id"] as? Int) == id else { continue }
-                if let error = obj["error"] as? [String: Any] { throw ProviderError.unavailable(error["message"] as? String ?? "Codex request failed") }
+                if let error = obj["error"] as? [String: Any] { throw RPCError(message: error["message"] as? String ?? "Codex request failed") }
                 guard let result = obj["result"] as? [String: Any] else { throw ProviderError.invalidResponse }; return result
             }
             guard let output, process?.isRunning == true else { throw ProviderError.unavailable("Codex process stopped") }

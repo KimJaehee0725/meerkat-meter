@@ -36,7 +36,7 @@ Meerkat Meter에서 Claude, Codex, LiteLLM, OpenRouter를 연결하는 방법입
 
 ![Codex 프로필의 연결 섹션과 Codex 로그인 버튼](screenshots/connect-codex.png)
 
-**브라우저가 열리지 않으면** Codex CLI가 설치되어 있는지 확인합니다. 인증 후에도 조회가 실패하면 연결할 계정과 조직 정책을 확인합니다.
+**브라우저가 열리지 않으면** 현재 미리보기 버전과 Codex CLI 설치 상태를 확인합니다. Homebrew 또는 npm으로 설치한 Codex CLI는 실행 환경에서 Node.js를 찾을 수 있어야 합니다. 인증 후에도 조회가 실패하면 연결할 계정과 조직 정책을 확인합니다.
 
 ## LiteLLM
 
