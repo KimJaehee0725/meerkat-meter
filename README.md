@@ -25,13 +25,12 @@ macOS 15 이상과 Apple Silicon이 필요합니다. 현재 미리보기는 임�
 
 ## 서비스별 연결
 
-- **Claude** 공식 Claude Code CLI를 설치한 뒤 **Claude 로그인**을 누르고 브라우저에서 계정을 선택합니다. 앱에서 연결한 프로필은 대화 세션을 열어 둘 필요 없이 5시간 및 주간 사용량을 자동으로 갱신합니다. Pro와 Team 계정에서 조회를 확인했습니다. [Claude Code 설치 안내](https://code.claude.com/docs/en/quickstart)
+각 서비스의 준비물, 로그인 또는 키 입력, 최초 갱신을 [스크린샷 연결 가이드](docs/service-setup.md)에서 단계별로 확인할 수 있습니다.
 
-- **Codex** 공식 Codex CLI를 설치하고 **Codex 로그인**을 누른 뒤 브라우저에서 인증합니다. 이 프로필은 별도 로그인 환경에서 계정의 사용 한도를 조회합니다. 조직 정책에 따라 조회가 제한될 수 있습니다. [Codex CLI 설치 안내](https://developers.openai.com/codex/cli)
-
-- **LiteLLM** 게이트웨이의 HTTPS **Base URL**과 발급 키를 입력하고 **키 저장 및 갱신**을 누릅니다. Base URL은 `/v1`으로 끝나야 합니다. 앱은 공유 풀 한도를 조회합니다.
-
-- **OpenRouter** OpenRouter API 키를 입력하고 **키 저장 및 갱신**을 누릅니다. 일반 키는 키의 지출 한도와 잔액을 조회합니다. 한도를 설정하지 않은 키는 누적 사용액을 표시합니다. 계정 전체 크레딧 잔액을 보려면 관리 키를 사용합니다. [키 조회 API](https://openrouter.ai/docs/api/api-reference/api-keys/get-current-key) [크레딧 조회 API](https://openrouter.ai/docs/api/api-reference/credits/get-credits)
+- [Claude](docs/service-setup.md#claude)에서 Claude Code 계정으로 로그인
+- [Codex](docs/service-setup.md#codex)에서 Codex CLI와 ChatGPT 계정으로 연결
+- [LiteLLM](docs/service-setup.md#litellm)에서 게이트웨이 주소와 발급 키로 연결
+- [OpenRouter](docs/service-setup.md#openrouter)에서 일반 키 또는 관리 키로 연결
 
 ## 상태바와 위젯
 
